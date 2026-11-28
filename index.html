@@ -16,6 +16,7 @@
 @property --ink{syntax:'<color>';inherits:true;initial-value:#3b1103}
 @property --ac{syntax:'<color>';inherits:true;initial-value:#5c1a06}
 @property --bt{syntax:'<color>';inherits:true;initial-value:#ffd51f}
+@property --pn{syntax:'<color>';inherits:true;initial-value:#3b1103}
 @property --tx{syntax:'<length>';inherits:true;initial-value:0px}
 @property --ty{syntax:'<length>';inherits:true;initial-value:0px}
 @property --rt{syntax:'<angle>';inherits:true;initial-value:0deg}
@@ -24,11 +25,12 @@ html{scroll-behavior:smooth}
 body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:#0f0e13;color:#f2f0f7;line-height:1.5;overflow-x:hidden}
 body.lock{overflow:hidden}
 img{max-width:100%}
-.themed{background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--ink);transition:--c1 .9s,--c2 .9s,--ink .9s,--ac .9s,--bt .9s}
+.themed{background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--ink);transition:--c1 .9s,--c2 .9s,--ink .9s,--ac .9s,--bt .9s,--pn .9s}
 :focus-visible{outline:3px solid #ffd51f;outline-offset:3px}
 .ico{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .btn{display:inline-block;background:var(--ac,#ffd51f);color:var(--bt,#3b1103);padding:.9em 1.7em;border-radius:99px;font:inherit;font-weight:800;text-decoration:none;border:2px solid var(--ac,#ffd51f);cursor:pointer;transform:translate(var(--bx,0px),var(--by,0px));transition:transform .25s,box-shadow .25s,background .25s,color .25s}
 .btn:hover{box-shadow:0 14px 30px -10px var(--ac,#ffd51f)}
+.btn[hidden]{display:none}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
 .row{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
 .arrows{display:flex;align-items:center;gap:.7rem;font-weight:600}
@@ -103,7 +105,7 @@ img{max-width:100%}
 
 /* ===== Detalhes: tela dividida ===== */
 .detail{padding:6rem 6vw;position:relative;overflow:hidden}
-.detail::before{content:"";position:absolute;top:0;bottom:0;right:0;width:42%;background:var(--ink);transition:background .9s}
+.detail::before{content:"";position:absolute;top:0;bottom:0;left:calc(52.2vw - .1rem);right:0;background:linear-gradient(160deg,#ffffff2e,transparent 55%),var(--pn)}
 .dgrid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
 .tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.4rem}
 .tabs button{font:inherit;font-weight:600;padding:.5em 1.1em;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:background .3s,color .3s}
@@ -119,6 +121,10 @@ img{max-width:100%}
 .dframe:hover img{object-position:50% 100%}
 .dframe.wide{height:auto;background:#fff}
 .dframe.wide img{height:auto;transition:none}
+.dframe.logo{background:transparent;box-shadow:none;overflow:visible}
+.dframe.logo img{object-fit:contain;padding:4%;transition:none}
+.dvis.lg .chip{color:#0b0d21;background:#0b0d2110;border-color:#0b0d2128;backdrop-filter:none;box-shadow:0 10px 22px -12px #0b0d2155}
+.dvis.lg .chip .ico{color:#0b0d21}
 .fl{position:absolute;z-index:2}
 .fl b{display:flex;animation:float 4s ease-in-out infinite alternate}
 .fl img{height:5.2rem;filter:drop-shadow(0 12px 12px #0005)}
@@ -156,6 +162,7 @@ footer a:not(.btn){color:inherit;font-weight:600}
   .hstage{min-height:50vh}#hImg{height:38vh}
   .top nav{display:none}
   .stack{transform:scale(.8)}
+  .dframe.logo{background:var(--pn);border-radius:28px;overflow:hidden}
   .dgrid{grid-template-columns:1fr;gap:3rem}.detail::before{display:none}
   .gal{grid-template-columns:1fr 1fr}.gal figure:last-child{display:none}
 }
@@ -286,7 +293,7 @@ const dc=x=>x.img?`<img src="${x.img}" alt="">`:`<span class="chip">${ic(x.i)}${
 const P=[
  {name:'Quack Day',short:'Quack Day',kick:'App de diário emocional, feito no Figma',
   desc:'Um app para registrar como você se sente, escrever a anotação do dia e acompanhar o histórico.',
-  c1:'#ffd51f',c2:'#fff0a6',ink:'#3b1103',ac:'#5c1a06',bt:'#ffd51f',
+  c1:'#ffd51f',c2:'#fff0a6',ink:'#3b1103',ac:'#5c1a06',bt:'#ffd51f',pn:'#3b1103',
   hero:'assets/quack-splash.gif',img:'assets/quack-poster.jpg',
   deco:[{img:'assets/duck-confiante.png'},{img:'assets/duck-feliz.png'},{img:'assets/duck-triste.png'},{img:'assets/duck-afetuoso.png'},{img:'assets/duck-neutro.png'}],
   long:'Projeto de UI/UX que criei no Figma. A pessoa escolhe a emoção do dia, escreve a anotação e revê o histórico, com um visual leve para ajudar no controle da ansiedade e das emoções.',
@@ -294,24 +301,24 @@ const P=[
   cta:'Testar o protótipo',href:'#prototipo'},
  {name:'Consultoria online fitness',short:'Consultoria Fit',kick:'Site em HTML, CSS e JavaScript',
   desc:'Site de captação para o personal Matheus Luan, do primeiro clique ao Shape.',
-  c1:'#0b0d21',c2:'#06352b',ink:'#ffffff',ac:'#00ff88',bt:'#06140f',
-  hero:'assets/atleta.png',img:'assets/combo.jpg',
+  c1:'#0b0d21',c2:'#06352b',ink:'#ffffff',ac:'#00ff88',bt:'#06140f',pn:'#0a9961',
+  hero:'assets/atleta.png',img:'assets/combo2.png',logo:1,
   deco:[{i:'dumbbell',t:'Treino'},{i:'leaf',t:'Dieta'},{i:'phone',t:'Online'},{i:'trend',t:'Evolução'},{i:'target',t:'Meta'}],
   long:'Plataforma web responsiva que apresenta os serviços, mostra transformações reais e leva o visitante ao combo de planos e ao WhatsApp. Também cuidei do atendimento e da gestão de leads.',
   attrs:[['phone','Layout responsivo para celular e desktop'],['sparkle','Animações ao rolar a página'],['funnel','Funil: transformações, planos, FAQ e contato'],['chat','Gestão de leads e atendimento']],
-  cta:'Ver a consultoria',href:'#consultoria'},
+  cta:'',href:'#'},
  {name:'Dashboard de vendas',short:'Dashboard',kick:'Análise de dados',
   desc:'O painel que mostra como as vendas da consultoria evoluíram, com o valor censurado.',
-  c1:'#4a3fd6',c2:'#8d84ff',ink:'#ffffff',ac:'#ffd166',bt:'#241b00',card:1,fit:1,
+  c1:'#4a3fd6',c2:'#8d84ff',ink:'#ffffff',ac:'#ffd166',bt:'#241b00',pn:'#2b2299',card:1,fit:1,
   hero:'assets/dashboard.png',img:'assets/dashboard.png',
   deco:[{i:'trend',t:'Vendas'},{i:'sliders',t:'Filtros'},{i:'calendar',t:'Período'},{i:'globe',t:'Moedas'},{i:'lock',t:'Valor oculto'}],
   long:'Painel que acompanhei para entender o desempenho da consultoria. Dá para filtrar por período, produto e moeda. Por privacidade, o valor líquido aparece censurado.',
   attrs:[['trend','Evolução das vendas de fevereiro a junho de 2026'],['receipt','24 vendas registradas'],['sliders','Filtros por período, produto e moeda'],['lock','Valor líquido omitido']],
-  cta:'Ver os resultados',href:'#consultoria'}
+  cta:'',href:'#'}
 ];
 const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,dur=n=>RM?0:n;
 P.forEach(p=>{new Image().src=p.hero;new Image().src=p.img});
-const theme=(el,t)=>['c1','c2','ink','ac','bt'].forEach(k=>el.style.setProperty('--'+k,t[k]));
+const theme=(el,t)=>['c1','c2','ink','ac','bt','pn'].forEach(k=>el.style.setProperty('--'+k,t[k]));
 
 /* Troca animada: sai, atualiza no meio, entra (só transform/opacity/clip-path, 60fps) */
 async function swap(el,out,inn,dOut,dIn,mid,delay=0){
@@ -389,10 +396,10 @@ function setDetail(n,dir){
   swap($('dTitle'),o,i,220,560,()=>$('dTitle').textContent=it.name);
   swap($('dDesc'),o,i,220,560,()=>$('dDesc').textContent=it.long,70);
   swap($('dList'),o,i,220,560,()=>$('dList').innerHTML=listHTML(it),140);
-  swap($('dRow'),o,i,220,560,()=>{$('dBtn').textContent=it.cta;$('dBtn').href=it.href},210);
+  swap($('dRow'),o,i,220,560,()=>{$('dBtn').textContent=it.cta;$('dBtn').href=it.href;$('dBtn').hidden=!it.cta},210);
   swap($('dFrame'),[{clipPath:'inset(0 0 0 0)'},{clipPath:dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}],
     [{clipPath:dir>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}],380,700,
-    ()=>{$('dImg').src=it.img;$('dImg').alt=it.name;$('dFrame').classList.toggle('wide',!!it.fit);fillFloaters(it)}).then(()=>dbusy=false);
+    ()=>{$('dImg').src=it.img;$('dImg').alt=it.name;$('dFrame').classList.toggle('wide',!!it.fit);$('dFrame').classList.toggle('logo',!!it.logo);$('dFrame').parentElement.classList.toggle('lg',!!it.logo);fillFloaters(it)}).then(()=>dbusy=false);
 }
 $('dTitle').textContent=P[0].name;$('dDesc').textContent=P[0].long;$('dList').innerHTML=listHTML(P[0]);
 $('dBtn').textContent=P[0].cta;$('dBtn').href=P[0].href;theme(det,P[0]);$('dImg').src=P[0].img;$('dImg').alt=P[0].name;fillFloaters(P[0]);
